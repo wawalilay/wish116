@@ -108,7 +108,7 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:min(400px,90vw);backgr
 <li>第一志願群的校科不到 3 個時（例如水產群 1 個、化工群 2 個），用第二志願群補滿前 3 志願；還不夠再用第三志願群。</li>
 <li>至少選 10 個校科，最多 30 個。</li>
 <li>三個群有開缺的校科全部選完仍不到 10 個，才能加選第四個群；四個群全部選完仍不到 10 個，可再加選第五個群，或不足額選填。</li></ol></details>
-<p class="mut">校科與名額取自「116彰化區高級中等學校開缺列表」，共 103 個校科。職群名稱依「適性化職涯性向測驗」與「情境式職涯興趣測驗」的類群整理。填寫內容只留在這台裝置的瀏覽器，不會上傳；共用平板請在用完後按「清除重填」。這是預選練習，正式選填以簡章與報名系統為準。</p>
+<p class="mut">校科與名額取自「116彰化區高級中等學校開缺列表」，共 103 個校科。職群名稱依「適性化職涯性向測驗」與「情境式職涯興趣測驗」的類群，加上實用技能學程獨有的美容造型群、商業群。填寫內容只留在這台裝置的瀏覽器，不會上傳；共用平板請在用完後按「清除重填」。這是預選練習，正式選填以簡章與報名系統為準。</p>
 </aside></div>
 <div id="bar"><div class="w"><button id="prev" data-a="prev">上一步</button><div id="st"></div><button id="undo" data-a="undo">復原</button><button id="next" class="pri" data-a="next">下一步</button></div></div>
 <div id="msg" role="status" hidden></div>
@@ -221,7 +221,7 @@ const DATA=[
 [102, "學術群", "國立彰化高商", "綜合高中", 8, "不限"],
 [103, "學術群", "私立文興高中", "綜合高中", 6, "不限"]];
 // 測驗報表的類群：[名稱, 說明, 對應開缺列表的群別]
-const TEST=[['普通高中','報表也寫「一般高中」',['學術群']],['機械群','',['機械群']],['動力機械群','',['動力機械群']],['電機與電子群','',['電機與電子群']],['化工群','',['化工群']],['土木與建築群','',['土木與建築群']],['商業與管理群','',['商業與管理群','商業群']],['外語群','',['外語群']],['設計群','',['設計群']],['農業群','',['農業群']],['食品群','',['食品群']],['家政群','包含美容造型',['家政群','美容造型群']],['餐旅群','報表也寫「餐飲群」',['餐旅群']],['水產群','',['水產群']],['海事群','本區沒有開缺',[]],['藝術群','本區沒有開缺',[]]];
+const TEST=[['機械群','',['機械群']],['動力機械群','',['動力機械群']],['電機與電子群','',['電機與電子群']],['化工群','',['化工群']],['土木與建築群','',['土木與建築群']],['商業與管理群','',['商業與管理群']],['外語群','',['外語群']],['設計群','',['設計群']],['農業群','',['農業群']],['食品群','',['食品群']],['家政群','',['家政群']],['餐旅群','報表也寫「餐飲群」',['餐旅群']],['水產群','',['水產群']],['海事群','本區沒有開缺',[]],['藝術群','本區沒有開缺',[]],['美容造型群','實用技能學程獨有',['美容造型群']],['商業群','實用技能學程獨有',['商業群']],['普通高中','報表也寫「一般高中」',['學術群']]];
 const WHY=['本來就有興趣','上過相關技藝課程','參加過體驗、社團或比賽','家裡有人做這一行','老師建議','離家近、交通方便'];
 const INFO={
 水產群:['養魚蝦、照顧水中生物','M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8zM7.5 11.2v.1'],
@@ -242,7 +242,7 @@ const INFO={
 學術群:['讀國英數等學科','M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14']};
 const CN=['一','二','三','四','五'],KEY='chc116-wish-v1';
 const X=DATA.map(([id,g,s,d,n,x])=>({id,g,s,d:d.replace(/\s*\(實用技能學程\)/,''),p:/實用技能/.test(d),n,x:x==='不限'?'':x}));
-const BY=Object.fromEntries(X.map(o=>[o.id,o])),GS=Object.keys(INFO);
+const BY=Object.fromEntries(X.map(o=>[o.id,o])),GS=TEST.flatMap(t=>t[2]),ONLY=['美容造型群','商業群'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blank=()=>({v:2,sex:'',g:[],p:[],info:{name:'',ta:'',ti:''},a:[],i:[],na:false,ni:false,why:{},step:1,tab:0,view:'d',big:false});
 let S=blank(),H=[],timer;
@@ -321,7 +321,7 @@ ${[['a','職涯性向測驗','看你擅長什麼'],['i','職涯興趣測驗','�
 <label><span class="mut">報表還寫了別的？可以自己填（會印在 PDF 上，不會自動標底色）</span><input id="t${k}" autocomplete="off" maxlength="40"></label>
 <div class="seg"><button data-k="n${k}x" data-a="nt" data-v="${k}" aria-pressed="${S['n'+k]}">還沒有測驗結果</button></div></section>`).join('')}`}
 function sg(){const full=S.g.length>=maxG(),k=S.g.length,hits=GS.filter(g=>hit(g)),miss=[...new Set([...S.a,...S.i])].filter(n=>!TEST.find(t=>t[0]===n)[2].length);
-const card=g=>{const on=S.g.includes(g),n=inG(g).length;return `<button class="g ${on?rk(g):''} ${hit(g)?'hit':''}" data-k="g${g}" data-a="g" data-v="${g}" aria-pressed="${on}" ${!on&&full?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${INFO[g][1]}"/></svg><span><strong>${g}</strong>${ht(g)}<span class="mut">${INFO[g][0]}</span><span class="mut">${n} 個校科${n<3?'，前 3 志願需要下一個群補滿':''}</span></span>${on?no(g):''}</button>`};
+const card=g=>{const on=S.g.includes(g),n=inG(g).length;return `<button class="g ${on?rk(g):''} ${hit(g)?'hit':''}" data-k="g${g}" data-a="g" data-v="${g}" aria-pressed="${on}" ${!on&&full?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${INFO[g][1]}"/></svg><span><strong>${g}</strong>${ht(g)}${ONLY.includes(g)?'<span class="mut">實用技能學程獨有</span>':''}<span class="mut">${INFO[g][0]}</span><span class="mut">${n} 個校科${n<3?'，前 3 志願需要下一個群補滿':''}</span></span>${on?no(g):''}</button>`};
 return `<h2>最想讀哪些群？照喜歡的順序點</h2>
 ${k?`<ol class="picked">${S.g.map((g,i)=>`<li class="r${i+1} ${hit(g)?'hit':''}">${no(g)}<b>第${CN[i]}志願群：<span style="display:inline-block">${g}</span> ${ht(g)}</b>${i?`<button data-k="up${g}" data-a="gup" data-v="${g}" aria-label="${g}往前移">往前</button>`:''}<button data-k="rm${g}" data-a="g" data-v="${g}" aria-label="移除${g}">移除</button>
 ${hit(g)?'':`<div class="why"><p><strong>為什麼想選${g}？</strong><span class="mut">${S.a.length||S.i.length?'這個群不在測驗建議中，':'還沒有測驗建議，'}請告訴老師原因，可以選很多個。</span></p><div class="seg">${WHY.map((y,j)=>`<button data-k="w${g}${j}" data-a="why" data-v="${g}" data-d="${j}" aria-pressed="${wy(g).c.includes(y)}">${y}</button>`).join('')}</div><label><span class="mut">想補充的話，例如作品、得獎、上課或實作經驗</span><textarea id="why-${g}" data-w="${g}" rows="2" maxlength="150">${esc(wy(g).t)}</textarea></label></div>`}</li>`).join('')}</ol>`:''}
