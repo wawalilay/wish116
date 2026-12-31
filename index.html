@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>彰化區適性安置志願預選</title>
+<meta name="claude:search" content="116學年度彰化區適性輔導安置高級中等學校的志願預選工具。先點選職涯性向測驗與興趣測驗建議的職群，再依序選出志願群、科別與學校，符合測驗建議的會標底色，拖曳調整志願順序，頁面即時檢查選填規則，最後產生一張可存成 PDF 的志願預選單。黃色標題、五個步驟，適合手機和平板。也可稱為志願選填練習、志願序試填表。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171510);--ink:light-dark(#201a12,#f6efe0);--mut:light-dark(#655c4e,#b9ae99);--band:light-dark(#ffcf3a,#4a3a06);--soft:light-dark(#fff5d3,#282316);--line:light-dark(#ddd4c0,#463f2f);--act:light-dark(#1747d1,#8fb0ff);--on:light-dark(#fff,#10183a);--bad:light-dark(#b3201a,#ff9d92);--badbg:light-dark(#ffe9e5,#3d1a16);--ok:light-dark(#0b6b57,#7fd9c0);--warn:light-dark(#8a4b00,#ffc26b);--hit:light-dark(#d3f1e6,#12392f);--hitl:light-dark(#0b6b57,#7fd9c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.big{font-size:20px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Huninn,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.6rem}h3{font-size:1.12rem}p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--act);border-color:var(--act);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+.mut{color:var(--mut);font-size:.9rem}
+.r1{--c:#1747d1}.r2{--c:#b3246b}.r3{--c:#0b7a75}.r4{--c:#8a5a00}.r5{--c:#5b3fb5}
+.no{display:inline-grid;place-items:center;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--c,var(--act));color:#fff;font-weight:700;flex:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);padding-block:20px 0}
+header .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(1.7rem,5vw,2.5rem)}
+header .btns{display:flex;gap:8px}header .btns button{background:none;border-color:currentColor}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:16px}
+nav button{border:0;border-radius:12px 12px 0 0;background:transparent;padding:8px 2px;font-weight:700}
+nav button[aria-current=step]{background:var(--bg)}
+</style>
+<header><div class="w">
+<div class="top"><div><h1>彰化區適性安置志願預選</h1><p>116 學年度・安置高級中等學校・先練習選填，再和老師討論</p></div>
+<div class="btns"><button id="big" data-a="big" aria-pressed="false">放大字</button><button id="clr" data-a="clear">清除重填</button></div></div>
+<nav id="nav" aria-label="步驟"></nav>
+</div></header>
+<style>
+#cols{display:grid;gap:28px;padding-block:24px 32px;align-items:start}
+@media(min-width:900px){#cols{grid-template-columns:minmax(0,1fr) 320px}aside{position:sticky;top:16px;max-height:calc(100vh - 110px);overflow:auto}}
+#main{display:grid;gap:18px}#main>*{min-width:0}
+.sex{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px}
+.sex button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picked{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.picked li{display:flex;align-items:center;gap:10px;border:2px solid var(--c);border-radius:12px;padding:6px 8px 6px 12px}
+.picked b{flex:1}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:10px}
+.g{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:start;padding:12px;border-radius:14px}
+.g svg{width:44px;height:44px;padding:8px;border-radius:12px;background:var(--soft);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.g strong{display:block;font-size:1.1rem}.g span.mut{display:block;line-height:1.4}
+.g[aria-pressed=true]{border:2.5px solid var(--c);padding:11px}
+.box.hit h3{background:var(--hit);padding-inline:6px}.g.hit,.picked li.hit{background:var(--hit)}.g.hit svg{background:var(--bg)}
+.ht{display:inline-block;font-size:.82rem;font-weight:700;background:var(--hitl);color:var(--bg);border-radius:6px;padding:0 8px;white-space:nowrap}
+.picked li{flex-wrap:wrap}.why{flex:1 0 100%;display:grid;gap:8px;border-top:1px solid var(--line);padding:10px 0 6px}.why .seg button{font-size:.93rem;padding:4px 12px}
+textarea{font:inherit;color:inherit;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);resize:vertical}
+.why button[aria-pressed=true],.tst button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on);font-weight:700}
+.tst{display:grid;gap:10px;border-top:2px solid var(--ink);padding-top:12px}.tst .seg button small{display:block;font-size:.8rem;font-weight:400;line-height:1.2}
+.nm{display:grid;gap:4px;font-weight:700}.nm input,.tst input{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}.tst label{display:grid;gap:4px}
+.gh{margin-top:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{display:flex;gap:8px;align-items:center;border-radius:99px;padding:4px 16px 4px 6px}
+.tabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tabs button[aria-pressed=true] .no{background:#fff;color:var(--c)}
+.box h3{padding:8px 0;border-bottom:2px solid var(--ink)}
+.o{display:flex;width:100%;gap:12px;align-items:center;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 6px;min-height:56px}
+.o>span:first-child{flex:1}.o[aria-pressed=true]{background:var(--soft);font-weight:700}
+.o .mut{font-weight:400}.o .no.e{background:none;border:2px dashed var(--mut);color:var(--mut)}
+.tag{display:inline-block;font-size:.82rem;font-weight:400;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-inline-start:6px;white-space:nowrap}
+#sort{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sort li{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;grid-template-areas:"n t h" "b b b";gap:6px 10px;align-items:center;border:1.5px solid var(--line);border-inline-start:6px solid var(--c);border-radius:12px;padding:8px;background:var(--bg)}
+#sort li.hit{background:var(--hit)}
+#sort li:nth-child(3):not(:last-child){margin-bottom:18px}
+#sort li.x{border-color:var(--bad);background:var(--badbg)}#sort li.drag{box-shadow:0 6px 20px #0005;outline:3px solid var(--act)}
+#sort select{grid-area:n;height:44px;font-size:1.15rem;font-weight:700;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 6px;width:100%}
+#sort .t{grid-area:t;line-height:1.4}#sort .t b{display:block}
+#sort .h{grid-area:h;touch-action:none;cursor:grab;padding:0;border:0;background:none;font-size:1.4rem}
+#sort .b{grid-area:b;display:flex;gap:8px}#sort .b button{flex:1;padding:0 6px;min-height:44px}
+@media(min-width:620px){#sort li{grid-template-columns:64px minmax(0,1fr) auto 44px;grid-template-areas:"n t b h"}}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.f label{display:grid;gap:4px;font-weight:700}.f input{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.todo2{background:var(--band);border-radius:14px;padding:14px 16px}.todo2 ol{margin:8px 0 0;padding-inline-start:1.5rem;display:grid;gap:6px}
+#pv{display:grid;gap:14px}#pv img{width:100%;max-width:640px;border:1px solid var(--line);display:block;background:#fff}
+aside{display:grid;gap:18px}
+.ck{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.ck li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:8px}
+.ck i{font-style:normal;font-weight:700;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;font-size:.85rem;line-height:1}
+.ck b{display:block}.ck .ok i{color:var(--ok)}.ck .todo i{color:var(--mut)}.ck .err i,.ck .err b{color:var(--bad)}.ck .warn i,.ck .warn b{color:var(--warn)}
+.ck button{margin-top:6px;border-color:var(--act);color:var(--act);width:100%}
+#mini{margin:8px 0 0;padding:0;list-style:none}#mini li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.93rem}#mini li>b{width:1.6rem;text-align:end}
+details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;min-height:44px;font-weight:700;align-content:center}details ol{margin:0;padding-inline-start:1.4rem;font-size:.93rem}details li{margin-bottom:6px}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);z-index:5}
+#bar .w{display:flex;gap:8px;align-items:center;padding-block:8px}#st{flex:1;line-height:1.3}#st b{display:block}
+#msg{position:fixed;left:16px;right:16px;bottom:78px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:9}#msg span{flex:1}#msg button{background:none;color:inherit;border-color:currentColor}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(400px,90vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}dialog .seg{margin-top:16px;justify-content:end}
+</style>
+<div class="w" id="cols"><main id="main"></main>
+<aside><section aria-label="規則檢查"><h3>規則檢查</h3><ul class="ck" id="ck" aria-live="polite"></ul></section>
+<section id="miniw"><h3>目前的志願</h3><ol id="mini"></ol></section>
+<details><summary>看簡章的選填規則</summary><ol>
+<li>依序最多選三個志願群。第 1～3 志願須為第一志願群，第 4 志願起從所選的三個群中選填。</li>
+<li>第一志願群的校科不到 3 個時（例如水產群 1 個、化工群 2 個），用第二志願群補滿前 3 志願；還不夠再用第三志願群。</li>
+<li>至少選 10 個校科，最多 30 個。</li>
+<li>三個群有開缺的校科全部選完仍不到 10 個，才能加選第四個群；四個群全部選完仍不到 10 個，可再加選第五個群，或不足額選填。</li></ol></details>
+<p class="mut">校科與名額取自「116彰化區高級中等學校開缺列表」，共 103 個校科。職群名稱依「適性化職涯性向測驗」與「情境式職涯興趣測驗」的類群整理。填寫內容只留在這台裝置的瀏覽器，不會上傳；共用平板請在用完後按「清除重填」。這是預選練習，正式選填以簡章與報名系統為準。</p>
+</aside></div>
+<div id="bar"><div class="w"><button id="prev" data-a="prev">上一步</button><div id="st"></div><button id="undo" data-a="undo">復原</button><button id="next" class="pri" data-a="next">下一步</button></div></div>
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg"><h3>要清除全部內容嗎？</h3><p>測驗結果、群、校科、順序、原因和姓名都會刪除，無法復原。</p><div class="seg"><button id="dn" data-a="no">不要清除</button><button id="dy" class="pri" data-a="yes">清除重填</button></div></dialog>
+<script>
+{
+// 開缺資料：[序號, 群別, 學校, 科別, 安置人數, 性別限制]。明年換名額時只要換這一段。
+const DATA=[
+[1, "水產群", "國立鹿港高中", "水產養殖科", 3, "不限"],
+[2, "餐旅群", "國立北斗家商", "餐飲管理科", 3, "不限"],
+[3, "餐旅群", "私立達德商工", "餐飲管理科", 10, "不限"],
+[4, "餐旅群", "國立北斗家商", "餐飲技術科 (實用技能學程)", 3, "不限"],
+[5, "餐旅群", "私立達德商工", "餐飲技術科 (實用技能學程)", 5, "不限"],
+[6, "餐旅群", "私立達德商工", "烘焙食品科 (實用技能學程)", 3, "不限"],
+[7, "食品群", "國立員林農工", "食品加工科", 5, "不限"],
+[8, "家政群", "國立員林家商", "幼兒保育科", 3, "不限"],
+[9, "家政群", "國立員林家商", "家政科", 3, "不限"],
+[10, "家政群", "國立北斗家商", "美容科", 5, "不限"],
+[11, "家政群", "私立達德商工", "美容科", 3, "不限"],
+[12, "家政群", "國立員林家商", "服裝科", 3, "不限"],
+[13, "美容造型群", "國立北斗家商", "美顏技術科 (實用技能學程)", 3, "不限"],
+[14, "美容造型群", "國立員林家商", "美顏技術科 (實用技能學程)", 3, "不限"],
+[15, "美容造型群", "國立北斗家商", "美髮技術科 (實用技能學程)", 3, "不限"],
+[16, "美容造型群", "私立達德商工", "美髮技術科 (實用技能學程)", 5, "不限"],
+[17, "設計群", "國立二林工商", "室內空間設計科", 3, "不限"],
+[18, "設計群", "國立永靖高工", "室內空間設計科", 3, "不限"],
+[19, "設計群", "國立秀水高工", "室內空間設計科", 3, "不限"],
+[20, "設計群", "國立員林崇實高工", "室內空間設計科", 3, "不限"],
+[21, "設計群", "國立員林崇實高工", "家具設計科", 3, "不限"],
+[22, "設計群", "國立北斗家商", "廣告設計科", 8, "不限"],
+[23, "設計群", "國立彰化高商", "廣告設計科", 5, "不限"],
+[24, "設計群", "國立二林工商", "裝潢技術科 (實用技能學程)", 3, "不限"],
+[25, "商業群", "私立達德商工", "多媒體技術科 (實用技能學程)", 3, "不限"],
+[26, "商業與管理群", "國立二林工商", "商業經營科", 5, "不限"],
+[27, "商業與管理群", "國立北斗家商", "商業經營科", 8, "不限"],
+[28, "商業與管理群", "國立員林家商", "商業經營科", 5, "不限"],
+[29, "商業與管理群", "國立鹿港高中", "商業經營科", 8, "不限"],
+[30, "商業與管理群", "國立彰化高商", "商業經營科", 10, "不限"],
+[31, "商業與管理群", "國立北斗家商", "國際貿易科", 3, "不限"],
+[32, "商業與管理群", "國立員林家商", "國際貿易科", 8, "不限"],
+[33, "商業與管理群", "國立鹿港高中", "國際貿易科", 5, "不限"],
+[34, "商業與管理群", "國立彰化高商", "國際貿易科", 10, "不限"],
+[35, "商業與管理群", "國立二林工商", "資料處理科", 3, "不限"],
+[36, "商業與管理群", "國立北斗家商", "資料處理科", 3, "不限"],
+[37, "商業與管理群", "國立彰化高商", "資料處理科", 5, "不限"],
+[38, "商業與管理群", "私立達德商工", "資料處理科", 3, "不限"],
+[39, "商業與管理群", "國立員林農工", "電子商務科", 3, "不限"],
+[40, "化工群", "國立永靖高工", "化工科", 5, "不限"],
+[41, "化工群", "國立員林崇實高工", "化工科", 5, "不限"],
+[42, "機械群", "國立永靖高工", "製圖科", 3, "不限"],
+[43, "機械群", "國立秀水高工", "製圖科", 3, "不限"],
+[44, "機械群", "國立彰化師大附屬高工", "製圖科", 3, "不限"],
+[45, "機械群", "國立彰化師大附屬高工", "機械木模科", 3, "不限"],
+[46, "機械群", "國立二林工商", "機械科", 5, "不限"],
+[47, "機械群", "國立永靖高工", "機械科", 5, "不限"],
+[48, "機械群", "國立秀水高工", "機械科", 5, "不限"],
+[49, "機械群", "國立員林農工", "機械科", 5, "不限"],
+[50, "機械群", "國立彰化師大附屬高工", "機械科", 5, "不限"],
+[51, "機械群", "國立彰化師大附屬高工", "機電科", 5, "不限"],
+[52, "機械群", "國立彰化師大附屬高工", "鑄造科", 3, "不限"],
+[53, "機械群", "國立員林農工", "生物產業機電科", 3, "不限"],
+[54, "機械群", "國立永靖高工", "機械加工科 (實用技能學程)", 3, "不限"],
+[55, "機械群", "國立秀水高工", "機械加工科 (實用技能學程)", 3, "不限"],
+[56, "動力機械群", "國立鹿港高中", "汽車科", 5, "不限"],
+[57, "動力機械群", "國立彰化師大附屬高工", "汽車科", 5, "不限"],
+[58, "動力機械群", "私立達德商工", "汽車科", 3, "不限"],
+[59, "動力機械群", "私立達德商工", "汽車修護科 (實用技能學程)", 5, "不限"],
+[60, "電機與電子群", "國立二林工商", "電子科", 3, "不限"],
+[61, "電機與電子群", "國立彰化師大附屬高工", "電子科", 5, "不限"],
+[62, "電機與電子群", "國立二林工商", "電機科", 5, "不限"],
+[63, "電機與電子群", "國立永靖高工", "電機科", 5, "不限"],
+[64, "電機與電子群", "國立秀水高工", "電機科", 5, "不限"],
+[65, "電機與電子群", "國立員林崇實高工", "電機科", 5, "不限"],
+[66, "電機與電子群", "國立彰化師大附屬高工", "電機科", 5, "不限"],
+[67, "電機與電子群", "私立達德商工", "電機科", 3, "不限"],
+[68, "電機與電子群", "國立永靖高工", "資訊科", 3, "不限"],
+[69, "電機與電子群", "國立員林崇實高工", "資訊科", 3, "不限"],
+[70, "電機與電子群", "國立彰化師大附屬高工", "資訊科", 3, "不限"],
+[71, "電機與電子群", "國立彰化師大附屬高工", "控制科", 3, "不限"],
+[72, "電機與電子群", "國立員林崇實高工", "電機空調科", 5, "不限"],
+[73, "電機與電子群", "國立秀水高工", "電機修護科 (實用技能學程)", 3, "不限"],
+[74, "電機與電子群", "私立達德商工", "水電技術科 (實用技能學程)", 3, "不限"],
+[75, "土木與建築群", "國立二林工商", "建築科", 3, "不限"],
+[76, "土木與建築群", "國立永靖高工", "建築科", 3, "不限"],
+[77, "土木與建築群", "國立秀水高工", "建築科", 3, "不限"],
+[78, "土木與建築群", "國立員林農工", "建築科", 5, "不限"],
+[79, "土木與建築群", "國立彰化師大附屬高工", "建築科", 5, "不限"],
+[80, "土木與建築群", "國立秀水高工", "營造技術科 (實用技能學程)", 3, "不限"],
+[81, "農業群", "國立員林農工", "園藝科", 5, "不限"],
+[82, "農業群", "國立員林農工", "畜產保健科", 3, "不限"],
+[83, "農業群", "國立員林農工", "農場經營科", 3, "不限"],
+[84, "農業群", "國立員林農工", "休閒農業科 (實用技能學程)", 3, "不限"],
+[85, "外語群", "國立員林家商", "應用英語科", 5, "不限"],
+[86, "外語群", "國立彰化高商", "應用英語科", 5, "不限"],
+[87, "外語群", "私立正德高中", "應用英語科", 3, "不限"],
+[88, "外語群", "私立正德高中", "應用日語科", 3, "不限"],
+[89, "學術群", "國立員林高中", "普通科", 24, "不限"],
+[90, "學術群", "國立鹿港高中", "普通科", 8, "不限"],
+[91, "學術群", "國立彰化女中", "普通科", 20, "限女生"],
+[92, "學術群", "國立彰化高中", "普通科", 26, "限男生"],
+[93, "學術群", "縣立二林高中", "普通科", 5, "不限"],
+[94, "學術群", "縣立成功高中", "普通科", 5, "不限"],
+[95, "學術群", "縣立和美高中", "普通科", 8, "不限"],
+[96, "學術群", "縣立彰化藝術高中", "普通科", 6, "不限"],
+[97, "學術群", "縣立田中高中(高中部)", "普通科", 5, "不限"],
+[98, "學術群", "國立和美實驗學校", "普通科", 5, "不限"],
+[99, "學術群", "私立正德高中", "普通科", 5, "不限"],
+[100, "學術群", "私立精誠高中", "普通科", 15, "不限"],
+[101, "學術群", "國立溪湖高中", "綜合高中", 30, "不限"],
+[102, "學術群", "國立彰化高商", "綜合高中", 8, "不限"],
+[103, "學術群", "私立文興高中", "綜合高中", 6, "不限"]];
+// 測驗報表的類群：[名稱, 說明, 對應開缺列表的群別]
+const TEST=[['普通高中','報表也寫「一般高中」',['學術群']],['機械群','',['機械群']],['動力機械群','',['動力機械群']],['電機與電子群','',['電機與電子群']],['化工群','',['化工群']],['土木與建築群','',['土木與建築群']],['商業與管理群','',['商業與管理群','商業群']],['外語群','',['外語群']],['設計群','',['設計群']],['農業群','',['農業群']],['食品群','',['食品群']],['家政群','包含美容造型',['家政群','美容造型群']],['餐旅群','報表也寫「餐飲群」',['餐旅群']],['水產群','',['水產群']],['海事群','本區沒有開缺',[]],['藝術群','本區沒有開缺',[]]];
+const WHY=['本來就有興趣','上過相關技藝課程','參加過體驗、社團或比賽','家裡有人做這一行','老師建議','離家近、交通方便'];
+const INFO={
+水產群:['養魚蝦、照顧水中生物','M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8zM7.5 11.2v.1'],
+餐旅群:['做菜、烘焙、餐廳服務','M7 11a4 4 0 1 1 1-7 4.5 4.5 0 0 1 8 0 4 4 0 1 1 1 7v9H7zM7 17h10'],
+食品群:['加工食品、認識食品安全','M7 7h10v13H7zM8 4h8v3H8zM7 11h10M7 16h10'],
+家政群:['照顧幼兒、美容、做衣服','M8 4l4 2 4-2 5 4-3 4-1-1v9H7v-9l-1 1-3-4z'],
+美容造型群:['剪髮、洗髮、化妝造型','M7 17a2.5 2.5 0 1 0 .1 0zM17 17a2.5 2.5 0 1 0 .1 0zM8.5 17.5L17 3M15.500 17.500L7 3'],
+設計群:['畫圖、廣告、室內和家具設計','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4'],
+商業群:['影像和多媒體製作','M4 6h16v12H4zM10 9l5 3-5 3z'],
+商業與管理群:['做生意、記帳、電腦資料處理','M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6'],
+化工群:['做實驗、認識化學材料','M10 3h4M11 3v6l-6 10a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-6-10V3M8 15h8'],
+機械群:['操作機器、畫製圖、做零件','M12 8a4 4 0 1 0 .1 0zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'],
+動力機械群:['修理和保養汽車','M3 16v-4l3-5h11l4 5v4zM3 12h18M7 16a2 2 0 1 0 .1 0zM17 16a2 2 0 1 0 .1 0z'],
+電機與電子群:['配電、電路、冷氣、電腦','M13 2L5 14h6l-1 8 9-13h-6z'],
+土木與建築群:['蓋房子、畫建築圖','M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6'],
+農業群:['種花種菜、照顧動物','M12 21v-9M12 12c0-5-4-7-8-7 0 5 3 7 8 7zM12 14c0-4 3-6 8-6 0 5-4 6-8 6z'],
+外語群:['學英文、日文','M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5'],
+學術群:['讀國英數等學科','M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14']};
+const CN=['一','二','三','四','五'],KEY='chc116-wish-v1';
+const X=DATA.map(([id,g,s,d,n,x])=>({id,g,s,d:d.replace(/\s*\(實用技能學程\)/,''),p:/實用技能/.test(d),n,x:x==='不限'?'':x}));
+const BY=Object.fromEntries(X.map(o=>[o.id,o])),GS=Object.keys(INFO);
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({v:2,sex:'',g:[],p:[],info:{name:'',ta:'',ti:''},a:[],i:[],na:false,ni:false,why:{},step:1,tab:0,view:'d',big:false});
+let S=blank(),H=[],timer;
+
+// ---------- 規則 ----------
+const can=o=>!o.x||!S.sex||o.x==='限'+S.sex;
+const inG=g=>X.filter(o=>o.g===g&&can(o));
+const tot=k=>S.g.slice(0,k).reduce((a,g)=>a+inG(g).length,0);
+const all=k=>S.g.slice(0,k).every(g=>inG(g).every(o=>S.p.includes(o.id)));
+const maxG=()=>{const k=S.g.length;return k>=4&&tot(3)<10&&tot(4)<10&&all(4)?5:k>=3&&tot(3)<10&&all(3)?4:3};
+function seq(){const r=[];for(const g of S.g)for(let i=inG(g).length;i>0&&r.length<3;i--)r.push(g);return r}
+function fixTop(p){const rest=[...p],out=[];for(const g of seq()){const i=rest.findIndex(id=>BY[id].g===g);if(i>=0)out.push(...rest.splice(i,1))}return out.concat(rest)}
+function top3(p){const q=seq(),bad=[];p.slice(0,3).forEach((id,i)=>{if(BY[id].g!==q[i])bad.push(i)});return{bad,q}} // bad：不符合規則的位置
+function seqText(q){return q.length===3&&q[0]===q[2]?`第 1～3 志願都要是${q[0]}`:q.map((g,i)=>`第 ${i+1} 志願：${g}`).join('、')}
+const mt=(k,g)=>S[k].some(n=>TEST.find(t=>t[0]===n)?.[2].includes(g));
+const hit=g=>[mt('a',g)?'性向':'',mt('i',g)?'興趣':''].filter(Boolean).join('＋');
+const wy=g=>S.why[g]||{c:[],t:''},why=g=>[...wy(g).c,wy(g).t.trim()].filter(Boolean).join('；');
+const tst=k=>S[k].length||S.info['t'+k].trim()?[...S[k],S.info['t'+k].trim()].filter(Boolean).join('、'):S['n'+k]?'還沒有測驗結果':'';
+const left=k=>S.g.slice(0,k).reduce((a,g)=>a+inG(g).filter(o=>!S.p.includes(o.id)).length,0);
+function check(){
+  const k=S.g.length,n=S.p.length,r=[];
+  // 志願群
+  const empty=S.g.filter(g=>!S.p.some(id=>BY[id].g===g));
+  let a={s:'ok',t:`志願群 ${k} 個`,m:S.g.join(' → ')};
+  if(!k)a={s:'todo',t:'選志願群',m:'先選最想讀的群，最多三個。'};
+  else if(k>3&&tot(3)>=10)a={s:'err',t:'志願群太多',m:`前三個志願群已有 ${tot(3)} 個校科，不能選第四個群，請移除。`};
+  else if(k>4&&tot(4)>=10)a={s:'err',t:'志願群太多',m:`前四個志願群已有 ${tot(4)} 個校科，不能選第五個群，請移除。`};
+  else if(k>4&&!all(4))a={s:'err',t:'第五個群還不能用',m:`前四個志願群還有 ${left(4)} 個校科沒選，要全部選完才能用第五個群。`,f:[['fill','把前四個群全部選進來',4]]};
+  else if(k>3&&!all(3))a={s:'err',t:'第四個群還不能用',m:`前三個志願群還有 ${left(3)} 個校科沒選，要全部選完才能用第四個群。`,f:[['fill','把前三個群全部選進來',3]]};
+  else if(empty.length&&n)a={s:'warn',t:'有群還沒選校科',m:`${empty.join('、')}還沒選校科，不需要的話可以移除。`};
+  r.push(a);
+  // 前三志願
+  const {bad,q}=top3(S.p);let b;
+  const lack=[...new Set(q)].map(g=>[g,q.filter(y=>y===g).length-S.p.filter(id=>BY[id].g===g).length]).filter(y=>y[1]>0);
+  if(!k)b={s:'todo',t:'前 3 志願',m:'選好群之後，會告訴你怎麼選。'};
+  else if(q.length<3)b={s:'todo',t:'前 3 志願還填不滿',m:`${S.g.join('、')}合計只有 ${q.length} 個校科，請再加選一個志願群。`};
+  else if(bad.length&&!lack.length){b={s:'err',t:'前 3 志願不符合規則',m:seqText(q)+'。',f:[['fix','幫我調整前 3 志願']]};
+    const g=BY[S.p[0]].g;if(g!==S.g[0]){const keep=S.g;S.g=[g,...keep.filter(y=>y!==g)];const good=!top3(S.p).bad.length&&seq().length===3;S.g=keep;if(good)b.f.push(['first','改把'+g+'當第一志願群',g])}}
+  else if(lack.length)b={s:bad.length?'err':'todo',t:'前 3 志願還沒填滿',m:`${seqText(q)}。${lack.map(([g,c])=>`${g}還要再選 ${c} 個`).join('，')}。`};
+  else b={s:'ok',t:'前 3 志願',m:seqText(q)+'。'};
+  r.push(b);
+  // 數量
+  let c;
+  if(n>30)c={s:'err',t:'志願太多',m:`最多 30 個，請移除 ${n-30} 個。`};
+  else if(n>=10)c={s:'ok',t:`志願數 ${n} 個`,m:'在 10～30 個之間。'};
+  else if(k>=4&&tot(4)<10&&all(4))c={s:'ok',t:`志願數 ${n} 個（不足額選填）`,m:'前四個志願群全部選完仍不到 10 個，可以不足額。'+(k===4?'也可以加選第五個群。':'')};
+  else if(k>=4&&tot(4)<10)c={s:'todo',t:`志願數 ${n} 個`,m:'請把前四個志願群的校科全部選完。'};
+  else if(k===3&&tot(3)<10&&!all(3))c={s:'todo',t:`志願數 ${n} 個`,m:`三個群合計只有 ${tot(3)} 個校科，還有 ${left(3)} 個沒選。全部選完後，才能加選第四志願群。`,f:[['fill','把三個群全部選進來',3]]};
+  else if(k&&tot(k)<10)c={s:'todo',t:`志願數 ${n} 個`,m:`目前的群合計只有 ${tot(k)} 個校科，不到 10 個，請加選第${CN[k]}志願群。`,f:S.step===2?[]:[['go','去加選志願群',2]]};
+  else c={s:'todo',t:`志願數 ${n} 個`,m:`至少 10 個，還差 ${10-n} 個。`};
+  r.push(c);
+  if(!S.sex)r.push({s:'todo',t:'學生性別',m:'彰化女中限女生、彰化高中限男生，請在步驟 1 選擇。'});
+  // 測驗與原因（給老師參考，不影響簡章規則）
+  const nt=[['a','性向測驗'],['i','興趣測驗']].filter(([y])=>!tst(y)||(S['n'+y]&&!S[y].length)).map(y=>y[1]),nw=S.g.filter(g=>!hit(g)&&!why(g));
+  if(nt.length)r.push({s:'warn',t:'測驗結果不完整',m:`${nt.join('、')}還沒有建議職群，拿到報表後可以補填。`,f:S.step===1?[]:[['go','去填測驗結果',1]]});
+  if(nw.length)r.push({s:'warn',t:'還沒說明選擇原因',m:`${nw.join('、')}不在測驗建議中，請說明為什麼想選。`,f:S.step===2?[]:[['go','去填原因',2]]});
+  return r}
+
+// ---------- 狀態 ----------
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function valid(d){if(!d||!(d.v===1||d.v===2)||!Array.isArray(d.g)||!Array.isArray(d.p))return null;const b={...blank(),...d};b.g=[...new Set(b.g)].filter(g=>INFO[g]);b.p=[...new Set(b.p)].filter(i=>BY[i]&&b.g.includes(BY[i].g));b.info={...blank().info,...d.info};if(d.v===1){b.v=2;b.step=Math.min(5,d.step+1)}for(const k of['a','i'])b[k]=Array.isArray(b[k])?b[k].filter(n=>TEST.some(t=>t[0]===n)):[];return b}
+function act(fn,text){H.push(JSON.stringify([S.g,S.p,S.sex]));if(H.length>60)H.shift();fn();render();if(text)say(text,true)}
+function undo(){const h=H.pop();if(!h)return;[S.g,S.p,S.sex]=JSON.parse(h);S.tab=Math.min(S.tab,Math.max(0,S.g.length-1));render();say('已復原上一個動作')}
+function say(t,u){clearTimeout(timer);$('msg').innerHTML=`<span>${esc(t)}</span>${u?'<button data-a="undo">復原</button>':''}`;$('msg').hidden=false;timer=setTimeout(()=>$('msg').hidden=true,5000)}
+const tidy=()=>{S.p=fixTop(S.p)};
+
+// ---------- 畫面 ----------
+const no=(g)=>`<span class="no">${S.g.indexOf(g)+1}</span>`,rk=g=>'r'+(S.g.indexOf(g)+1);
+const ht=g=>hit(g)?`<span class="ht">${hit(g)}建議</span>`:'';
+const tags=o=>(o.p?'<span class="tag">實用技能學程</span>':'')+(o.x?`<span class="tag">${o.x}</span>`:'');
+const nameBox=()=>`<label class="nm">姓名（請將名字中間改成 O 或其他字，例如：王小璇）<input id="name" autocomplete="off" maxlength="16"></label>`;
+function s1(){return `<h2>先填測驗結果</h2>${nameBox()}
+<div class="sex"><b>學生性別</b>${['男生','女生'].map(x=>`<button data-k="sex${x}" data-a="sex" data-v="${x}" aria-pressed="${S.sex===x}">${x}</button>`).join('')}<span class="mut">用來判斷限男生、限女生的學校</span></div>
+<p>拿出測驗報表，把報表建議的職群都點起來，可以選很多個。</p>
+${[['a','職涯性向測驗','看你擅長什麼'],['i','職涯興趣測驗','看你喜歡什麼']].map(([k,t,d])=>`<section class="tst"><h3>${t}<span class="mut">　${d}</span></h3><div class="seg">${TEST.map(([n,m])=>`<button data-k="t${k}${n}" data-a="t" data-v="${n}" data-d="${k}" aria-pressed="${S[k].includes(n)}">${n}${m?`<small>${m}</small>`:''}</button>`).join('')}</div>
+<label><span class="mut">報表還寫了別的？可以自己填（會印在 PDF 上，不會自動標底色）</span><input id="t${k}" autocomplete="off" maxlength="40"></label>
+<div class="seg"><button data-k="n${k}x" data-a="nt" data-v="${k}" aria-pressed="${S['n'+k]}">還沒有測驗結果</button></div></section>`).join('')}`}
+function sg(){const full=S.g.length>=maxG(),k=S.g.length,hits=GS.filter(g=>hit(g)),miss=[...new Set([...S.a,...S.i])].filter(n=>!TEST.find(t=>t[0]===n)[2].length);
+const card=g=>{const on=S.g.includes(g),n=inG(g).length;return `<button class="g ${on?rk(g):''} ${hit(g)?'hit':''}" data-k="g${g}" data-a="g" data-v="${g}" aria-pressed="${on}" ${!on&&full?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${INFO[g][1]}"/></svg><span><strong>${g}</strong>${ht(g)}<span class="mut">${INFO[g][0]}</span><span class="mut">${n} 個校科${n<3?'，前 3 志願需要下一個群補滿':''}</span></span>${on?no(g):''}</button>`};
+return `<h2>最想讀哪些群？照喜歡的順序點</h2>
+${k?`<ol class="picked">${S.g.map((g,i)=>`<li class="r${i+1} ${hit(g)?'hit':''}">${no(g)}<b>第${CN[i]}志願群：<span style="display:inline-block">${g}</span> ${ht(g)}</b>${i?`<button data-k="up${g}" data-a="gup" data-v="${g}" aria-label="${g}往前移">往前</button>`:''}<button data-k="rm${g}" data-a="g" data-v="${g}" aria-label="移除${g}">移除</button>
+${hit(g)?'':`<div class="why"><p><strong>為什麼想選${g}？</strong><span class="mut">${S.a.length||S.i.length?'這個群不在測驗建議中，':'還沒有測驗建議，'}請告訴老師原因，可以選很多個。</span></p><div class="seg">${WHY.map((y,j)=>`<button data-k="w${g}${j}" data-a="why" data-v="${g}" data-d="${j}" aria-pressed="${wy(g).c.includes(y)}">${y}</button>`).join('')}</div><label><span class="mut">想補充的話，例如作品、得獎、上課或實作經驗</span><textarea id="why-${g}" data-w="${g}" rows="2" maxlength="150">${esc(wy(g).t)}</textarea></label></div>`}</li>`).join('')}</ol>`:''}
+${k>=3?`<p>${!full?`前 ${k} 個群已全部選完，還不到 10 個校科，可以加選第${CN[k]}志願群。`:tot(k)<10&&k<5?`這 ${k} 個群合計只有 ${tot(k)} 個校科。要先在下一步把它們全部選完，才能加選第${CN[k]}志願群。`:k===3?'三個志願群都選好了。想換的話，先移除一個。':'志願群已選到上限。'}</p>`:''}
+${hits.length?`<h3 class="gh">測驗建議的群</h3><div class="gs">${hits.map(card).join('')}</div>`:''}
+${miss.length?`<p class="mut">測驗也建議${miss.join('、')}，但彰化區開缺列表沒有這${miss.length>1?'些群':'個群'}。</p>`:''}
+${hits.length?'<h3 class="gh">其他群（選了要說明原因）</h3>':''}<div class="gs">${GS.filter(g=>!hit(g)).map(card).join('')}</div>`}
+function s2(){if(!S.g.length)return `<h2>還沒有選志願群</h2><p>請先回到步驟 2，選最想讀的群。</p><button class="pri" data-a="go" data-v="2">去選群</button>`;
+const g=S.g[S.tab]||S.g[0],L=inG(g),key=S.view,heads=[...new Set(L.map(o=>o[key]))],q=seq().filter(y=>y===g).length;
+return `<h2>點選想讀的科和學校</h2>
+<div class="seg tabs">${S.g.map((y,i)=>`<button class="r${i+1}" data-k="tab${i}" data-a="tab" data-v="${i}" aria-pressed="${y===g}">${no(y)}${y}（${S.p.filter(id=>BY[id].g===y).length}/${inG(y).length}）</button>`).join('')}</div>
+<p>${ht(g)} ${q?`前 3 志願中有 ${q} 個要從${g}選。`:''}先點的會排在前面，下一步還可以調整順序。</p>
+<div class="seg"><button data-k="vd" data-a="view" data-v="d" aria-pressed="${key==='d'}">依科別看</button><button data-k="vs" data-a="view" data-v="s" aria-pressed="${key==='s'}">依學校看</button><button data-k="all" data-a="all" data-v="${g}">全選這個群</button></div>
+${heads.map(h=>`<section class="box ${rk(g)} ${hit(g)?'hit':''}"><h3>${h}</h3>${L.filter(o=>o[key]===h).map(o=>{const i=S.p.indexOf(o.id);return `<button class="o" data-k="o${o.id}" data-a="o" data-v="${o.id}" aria-pressed="${i>=0}"><span>${key==='d'?o.s:o.d}${tags(o)} <span class="mut">名額 ${o.n} 人</span></span>${i>=0?`<span class="no" aria-label="第 ${i+1} 志願">${i+1}</span>`:'<span class="no e" aria-hidden="true">+</span>'}</button>`}).join('')}</section>`).join('')}`}
+function s3(){if(!S.p.length)return `<h2>還沒有選校科</h2><p>請先回到步驟 3，點選想讀的科和學校。</p><button class="pri" data-a="go" data-v="3">去選科和學校</button>`;
+const {bad}=top3(S.p),q=seq(),n=S.p.length;
+return `<h2>把最想去的排在最前面</h2><p>按住右邊的 ☰ 拖曳，或按「往上」「往下」。點左邊的數字可以直接跳到那個順位。</p>
+<ol id="sort">${S.p.map((id,i)=>{const o=BY[id];return `<li class="${rk(o.g)} ${bad.includes(i)?'x':''} ${hit(o.g)?'hit':''}" data-id="${id}"><select data-k="m${id}" id="m${id}" aria-label="${o.s}${o.d}的志願序">${S.p.map((_,j)=>`<option ${j===i?'selected':''}>${j+1}</option>`).join('')}</select><div class="t"><b>${o.s}</b>${o.d}${tags(o)}<div class="mut">${o.g} ${ht(o.g)}${bad.includes(i)&&q[i]?`。這個順位要放${q[i]}`:''}</div></div><div class="b"><button data-k="u${id}" data-a="mv" data-v="${id}" data-d="-1" ${i?'':'disabled'}>往上</button><button data-k="d${id}" data-a="mv" data-v="${id}" data-d="1" ${i<n-1?'':'disabled'}>往下</button><button data-k="x${id}" data-a="o" data-v="${id}">移除</button></div><button class="h" tabindex="-1" aria-label="拖曳">☰</button></li>`}).join('')}</ol>`}
+function s4(){if(!S.p.length)return s3();
+return `<h2>確認志願並存檔</h2><p id="res"></p>
+${nameBox()}
+<section class="todo2" aria-label="給家長和學生的提醒"><h3>給家長和學生：最後請完成兩件事</h3><ol><li><b>把結果傳給老師</b>：儲存 PDF、截圖或複製文字都可以。</li><li><b>填寫紙本並繳回</b>：照這份結果把志願填在紙本上，交回給老師。</li></ol></section>
+<div class="seg"><button id="pdf" class="pri" data-a="pdf">儲存 PDF</button><button id="share" data-a="share" hidden>用 LINE 等 App 傳送</button><button id="copy" data-a="copy">複製志願文字</button></div>
+<p id="how" class="mut">不能存 PDF 時，長按（電腦按右鍵）下面的圖片存起來，或按「複製志願文字」貼給老師。</p>
+<div id="pv"></div>`}
+function panel(){const R=check();const h=R.map(r=>`<li class="${r.s}"><i aria-hidden="true">${{ok:'✓',err:'!',warn:'?',todo:''}[r.s]}</i><div><b>${r.t}</b><span class="mut">${r.m}</span>${(r.f||[]).map(([a,t,v])=>`<button data-k="f${a}${v||''}" data-a="${a}" data-v="${v||''}">${t}</button>`).join('')}</div></li>`).join('');if(panel.h!==h)$('ck').innerHTML=panel.h=h}
+function render(top){
+  const f=document.activeElement?.dataset?.k,R=check(),ok=R.every(r=>r.s==='ok'||r.s==='warn'),n=S.p.length;
+  document.documentElement.classList.toggle('big',S.big);$('big').setAttribute('aria-pressed',S.big);$('big').textContent=S.big?'一般字':'放大字';
+  $('nav').innerHTML=['測驗','選群','科校','順序','存檔'].map((t,i)=>`<button data-k="n${i}" data-a="go" data-v="${i+1}" ${S.step===i+1?'aria-current="step"':''}>${i+1} ${t}</button>`).join('');
+  $('main').innerHTML=[s1,sg,s2,s3,s4][S.step-1]();
+  panel();
+  $('miniw').hidden=S.step>3||!n;$('mini').innerHTML=S.p.map((id,i)=>`<li><b>${i+1}</b><span>${BY[id].s} ${BY[id].d}</span></li>`).join('');
+  const next=R.find(r=>r.s==='err')||R.find(r=>r.s==='todo');
+  $('st').innerHTML=`<b>已選 ${n} 個志願</b><span class="mut">${ok?(R.some(r=>r.s==='warn')?'可以存檔，有項目要問老師':'符合規則'):next.t==='學生性別'?'還沒選學生性別':n<10&&next===R[2]&&tot(S.g.length)>=10?`還差 ${10-n} 個`:next.t}</span>`;
+  $('prev').hidden=S.step===1;$('next').hidden=S.step===5;$('undo').hidden=!H.length;
+  for(const i of['name','ta','ti'])if($(i))$(i).value=S.info[i];
+  if(S.step===5&&n){$('res').textContent=ok?(R.some(r=>r.s==='warn')?'數量和順序可以存檔，標「?」的項目請和老師確認。':'已符合選填規則。'):'還沒完全符合規則，現在存檔會標示「草稿」。';
+    $('share').hidden=!canShare();paint()}
+  if(top)scrollTo(0,0);else if(f)document.querySelector(`[data-k="${f}"]`)?.focus({preventScroll:true});
+  store()}
+
+// ---------- 預選單（畫布 → 圖片 → PDF） ----------
+const F='"PingFang TC","Noto Sans TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif',W=1654,Ht=2339,M=110;
+function page(){const c=document.createElement('canvas');c.width=W;c.height=Ht;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,Ht);x.fillStyle='#ffcf3a';x.fillRect(0,0,W,34);
+  const T=(t,X0,Y,s=28,b=0,col='#111',max)=>{x.font=`${b?700:400} ${s}px ${F}`;x.fillStyle=col;x.fillText(t,X0,Y,max)};
+  const box=(X0,Y,w,h,col='#111')=>{x.fillStyle=col;x.fillRect(X0,Y,w,h)};
+  const wrap=(t,X0,Y,w,s,lh,max=9)=>{x.font=`400 ${s}px ${F}`;x.fillStyle='#111';let l='',n=0;for(const ch of t.replace(/\s+/g,' ')){if(x.measureText(l+ch).width>w){x.fillText(l,X0,Y+n++*lh);l='';if(n>=max)return n}l+=ch}if(l)x.fillText(l,X0,Y+n++*lh);return n};
+  return{c,x,T,box,wrap}}
+function sheets(){
+  const {c,x,T,box,wrap}=page(),R=check(),good=R.every(r=>r.s==='ok'||r.s==='warn'),wn=R.some(r=>r.s==='warn');
+  const d=new Date(),day=`${d.getFullYear()-1911}/${d.getMonth()+1}/${d.getDate()}`,ask=S.g.filter(g=>!hit(g)),nm=S.info.name.trim();
+  T('116學年度適性輔導安置（彰化區）志願預選單',M,122,50,1);T('預選練習用，不是正式報名表',M,168,26,0,'#555');
+  const st=!good?'草稿：尚未符合規則':wn?'有項目請老師確認':'已通過規則檢查';x.font=`700 28px ${F}`;const sw=x.measureText(st).width;box(W-M-sw-36,138,sw+36,46,!good?'#b3201a':wn?'#8a4b00':'#0b6b57');T(st,W-M-sw-18,172,28,1,'#fff');
+  T('姓名',M,240,26,0,'#555');T(nm,M+170,240,32,1,'#111',560);box(M+165,252,570,2);T('日期',M+790,240,26,0,'#555');T(day,M+860,240,32,1);box(M+855,252,300,2);
+  let y=300;
+  [['性向測驗建議',tst('a')||'未填寫'],['興趣測驗建議',tst('i')||'未填寫'],['志願群',S.g.map((g,i)=>`${i+1}. ${g}`).join('　')]].forEach(([l,v])=>{T(l,M,y,26,0,'#555');y+=Math.max(1,wrap(v,M+190,y,W-2*M-190,27,34,3))*34+8});
+  y-=8;const n=S.p.length,h=Math.min(56,Math.floor((2020-y-48)/n)),cx=[M+16,M+130,M+340,M+690,M+1090,M+1330];
+  box(M,y,W-2*M,48,'#201a12');['志願序','群別','學校','科別','測驗建議','序號'].forEach((t,i)=>T(t,cx[i],y+34,26,1,'#fff'));y+=48;
+  S.p.forEach((id,i)=>{const o=BY[id],m=hit(o.g);if(m)box(M,y,W-2*M,h,'#d3f1e6');const b=y+h/2+10;T(i+1,cx[0]+24,b,30,1);T(o.g,cx[1],b,27);T(o.s,cx[2],b,28,1,'#111',340);T(o.d+(o.p?'（實用技能學程）':''),cx[3],b,27,0,'#111',390);T(m||'—',cx[4],b,26,m?1:0,m?'#0b6b57':'#555');T(o.id,cx[5]+10,b,24,0,'#555');y+=h;box(M,y,W-2*M,i===2?4:1,i===2?'#111':'#bbb')});
+  box(M,y,W-2*M,3);y+=38;
+  T('綠底：符合測驗建議的職群。粗線以上：前 3 志願。序號：開缺列表上的序號。'+(ask.length?'選擇原因見第 2 頁。':''),M,y,23,0,'#555');
+  R.filter(r=>r.s==='err'||r.s==='todo').forEach(r=>{y+=34;T(`待處理：${r.t}。${r.m}`,M,y,23,0,'#b3201a',W-2*M)});
+  const sign=(x,T,box,fy)=>['學生','家長','老師'].forEach((t,i)=>{const X0=M+i*490;T(t+'簽名',X0,fy,28,1);box(X0+130,fy+6,300,2)});
+  sign(x,T,box,Math.min(Math.max(y+110,1700),2265));
+  if(!ask.length)return[c];
+  const P=page(),bh=Math.min(560,Math.floor(1960/ask.length));
+  P.T('選擇原因與佐證資料',M,122,50,1);P.T('這些志願群不在測驗建議中，由學生說明原因，老師補充資料。',M,168,26,0,'#555');P.T(`姓名　${nm}`,M+0,226,28,1);P.T(day,W-M-160,226,28,1);
+  ask.forEach((g,i)=>{let Y=262+i*bh;P.box(M,Y,W-2*M,52,'#201a12');P.T(`第${CN[S.g.indexOf(g)]}志願群　${g}`,M+18,Y+37,28,1,'#fff');Y+=94;
+    P.T('學生的原因',M,Y,26,1);const k=P.wrap(why(g)||'（未填寫）',M+190,Y,W-2*M-200,27,38,5);Y+=Math.max(1,k)*38+18;P.T('老師補充佐證',M,Y,26,1);
+    for(let L=Y+8;L<262+(i+1)*bh-20;L+=56)P.box(M+190,L,W-2*M-190,1.5,'#999')});
+  return[c,P.c]}
+function pdfBlob(){
+  const cs=sheets(),E=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=v=>{const b=typeof v==='string'?E.encode(v):v;parts.push(b);len+=b.length},obj=(i,s)=>{off[i]=len;put(`${i} 0 obj\n${s}\nendobj\n`)},q='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${cs.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]/Count ${cs.length}>>`);
+  cs.forEach((c,i)=>{const n=3+i*3,img=Uint8Array.from(atob(c.toDataURL('image/jpeg',.92).split(',')[1]),ch=>ch.charCodeAt(0));
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+    obj(n+1,`<</Length ${q.length}>>\nstream\n${q}\nendstream`);
+    off[n+2]=len;put(`${n+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`);put(img);put('\nendstream\nendobj\n')});
+  const at=len,N=3+cs.length*3;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
+const fname=()=>'志願預選單'+(S.info.name.trim()?'_'+S.info.name.trim().replace(/[\\/:*?"<>|\s]+/g,''):'')+'.pdf';
+function paint(){$('pv').replaceChildren(...sheets().map((c,i)=>{const m=new Image();m.src=c.toDataURL('image/jpeg',.85);m.alt=`志願預選單第 ${i+1} 頁預覽`;return m}))}
+const hosted=!!window.claude;let dl;
+if(hosted)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{dl=null});
+function canShare(){try{return !hosted&&!!navigator.canShare?.({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]})}catch{return false}}
+const useImg=()=>{say('這裡不能直接存 PDF。請長按下面的圖片存起來，再傳給老師。');$('pv').scrollIntoView({block:'start'})};
+async function savePdf(){
+  if(hosted){if(!dl)return useImg();try{await dl.save({filename:fname(),data:pdfBlob()});say('PDF 已儲存，可以傳給老師了')}catch{useImg()}return}
+  const a=document.createElement('a'),u=URL.createObjectURL(pdfBlob());a.href=u;a.download=fname();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('PDF 已產生，請到「下載」找檔案')}
+async function sharePdf(){try{await navigator.share({files:[new File([pdfBlob()],fname(),{type:'application/pdf'})],title:'志願預選單'})}catch(e){if(e.name!=='AbortError')say('這台裝置不能直接傳送，請改按「儲存 PDF」')}}
+async function copyTxt(){const I=S.info,t=['116彰化區適性安置志願預選',I.name,'性向測驗建議：'+(tst('a')||'未填寫'),'興趣測驗建議：'+(tst('i')||'未填寫'),'志願群：'+S.g.join(' → '),...S.g.filter(g=>!hit(g)).map(g=>`選${g}的原因：${why(g)||'未填寫'}`),...S.p.map((id,i)=>`${i+1}. ${BY[id].s} ${BY[id].d}${BY[id].p?'（實用技能學程）':''}`)].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(t);say('已複製，可以貼到 LINE 傳給老師')}catch{say('這台裝置不能複製，請改存圖片')}}
+
+// ---------- 操作 ----------
+function move(id,to){act(()=>{const p=S.p.filter(y=>y!==id);p.splice(to,0,id);S.p=p})}
+function toggleO(id){const o=BY[id];
+  if(S.p.includes(id))return act(()=>{S.p=S.p.filter(y=>y!==id);tidy()},`已移除${o.s} ${o.d}`);
+  if(S.p.length>=30)return say('最多 30 個志願，請先移除一個');
+  act(()=>{S.p.push(id);tidy()})}
+const go=n=>{S.step=Math.max(1,Math.min(5,n));$('msg').hidden=true;render(true)};
+const A={go:v=>go(+v),prev:()=>go(S.step-1),
+next(){if(S.step===1&&!S.sex)return say('請先選學生性別');if(S.step===2&&!S.g.length)return say('請先選至少一個志願群');
+  if(S.step===3&&S.tab<S.g.length-1&&!S.p.some(id=>BY[id].g===S.g[S.tab+1])){S.tab++;return render(true)}go(S.step+1)},
+t(v,k){S['n'+k]=false;S[k]=S[k].includes(v)?S[k].filter(y=>y!==v):[...S[k],v];render()},
+nt(k){S['n'+k]=!S['n'+k];if(S['n'+k]){S[k]=[];S.info['t'+k]=''}render()},
+why(g,j){const w=wy(g),y=WHY[j];S.why[g]={t:w.t,c:w.c.includes(y)?w.c.filter(z=>z!==y):[...w.c,y]};render()},
+fill(k){act(()=>{for(const g of S.g.slice(0,+k))for(const o of inG(g))if(!S.p.includes(o.id))S.p.push(o.id);tidy()},'已全部選進來')},
+undo,big(){S.big=!S.big;render()},clear(){$('dlg').showModal()},no(){$('dlg').close()},yes(){$('dlg').close();const b=S.big;S=blank();S.big=b;H=[];render(true)},
+sex(v){if(v===S.sex)return;const out=S.p.filter(id=>BY[id].x&&BY[id].x!=='限'+v);act(()=>{S.sex=v;S.p=S.p.filter(id=>!out.includes(id));tidy()},out.length?`已移除${out.map(i=>BY[i].s).join('、')}（性別限制）`:'')},
+g(v){if(S.g.includes(v)){const c=S.p.filter(id=>BY[id].g===v).length;act(()=>{S.g=S.g.filter(y=>y!==v);S.p=S.p.filter(id=>BY[id].g!==v);S.tab=0;tidy()},`已移除${v}${c?`和 ${c} 個校科`:''}`)}else if(S.g.length<maxG())act(()=>{S.g.push(v);tidy()})},
+gup(v){act(()=>{const i=S.g.indexOf(v);[S.g[i-1],S.g[i]]=[S.g[i],S.g[i-1]];tidy()},S.p.length?'志願群順序已更新，前 3 志願也跟著調整':'')},
+tab(v){S.tab=+v;render()},view(v){S.view=v;render()},o:v=>toggleO(+v),
+all(v){const add=inG(v).map(o=>o.id).filter(i=>!S.p.includes(i)),room=30-S.p.length;if(!add.length)return say('這個群已經全部選了');act(()=>{S.p.push(...add.slice(0,room));tidy()},add.length>room?'已選到 30 個上限':`已加入 ${add.length} 個校科`)},
+mv(v,d){const i=S.p.indexOf(+v);move(+v,i+ +d)},fix(){act(()=>{S.p=fixTop(S.p)},'已調整前 3 志願')},
+first(v){act(()=>{S.g=[v,...S.g.filter(y=>y!==v)]},`第一志願群改為${v}`)},
+pdf:savePdf,share:sharePdf,copy:copyTxt};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b.dataset.d)});
+document.addEventListener('change',e=>{if(e.target.matches('#sort select'))move(+e.target.closest('li').dataset.id,e.target.selectedIndex)});
+let pt;document.addEventListener('input',e=>{if(e.target.id in S.info){S.info[e.target.id]=e.target.value;store();panel();clearTimeout(pt);pt=setTimeout(()=>$('pv')&&paint(),400)}else if(e.target.dataset.w){const g=e.target.dataset.w;S.why[g]={c:wy(g).c,t:e.target.value};store();panel()}});
+// 拖曳排序：移動其他列，被拖的列不離開畫面
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.h')||e.button)return;e.preventDefault();const li=e.target.closest('li'),ul=li.parentNode;let y=e.clientY,on=true;li.classList.add('drag');
+  const num=()=>[...ul.children].forEach((l,i)=>{l.querySelector('select').selectedIndex=i});
+  const step=()=>{let m=false;for(;;){const p=li.previousElementSibling,q=li.nextElementSibling;let r;
+    if(p&&(r=p.getBoundingClientRect(),y<r.top+r.height/2)){li.after(p);m=true}else if(q&&(r=q.getBoundingClientRect(),y>r.top+r.height/2)){li.before(q);m=true}else break}if(m)num()};
+  const loop=()=>{if(!on)return;const b=innerHeight-130;if(y<70)scrollBy(0,-9);else if(y>b)scrollBy(0,9);step();requestAnimationFrame(loop)};
+  const mv=v=>{if(v.pointerId===e.pointerId)y=v.clientY};
+  const end=v=>{if(v.pointerId!==e.pointerId)return;on=false;removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+    const id=+li.dataset.id,to=[...ul.children].indexOf(li);if(to!==S.p.indexOf(id))move(id,to);else render()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end);requestAnimationFrame(loop)});
+const start=d=>{let s=valid(d);if(!s)try{s=valid(JSON.parse(localStorage.getItem(KEY)))}catch{}if(s)S=s;render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
